@@ -34,7 +34,7 @@ public class Mouse extends Script {
                                          Math.round(mouse.getY() / 50f) * 50f
                                         );
 
-        if(Input.isMouseButtonDown(Keys.LEFTCLICK)) {
+        if(Input.isMouseButtonDown(Keys.RIGHTCLICK)) {
             System.out.println("clicked");
 
 
@@ -57,8 +57,6 @@ public class Mouse extends Script {
             machine.instantiate(gameObject.getEcs());
             machine.addComponent(new ScriptComponent(new MachineScript()));
             machine.transform.position = transform.position;
-
-            //gameObject.instantiate(machine);
         }
     }
 }

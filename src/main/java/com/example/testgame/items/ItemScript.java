@@ -21,7 +21,7 @@ import com.github.spynets.speler.scripting.Script;
  */
 public class ItemScript extends Script {
     AnimationComponent component = new AnimationComponent();
-    Item item;
+    public Item item;
 
     public ItemScript(Item item) {
         this.item = item;
@@ -30,15 +30,16 @@ public class ItemScript extends Script {
     @Override
     public void start() {
         gameObject.addComponent(new Renderable());
-        
+        transform.tag = "item";
         //SpriteComponent spriteComponent = gameObject.getComponent(SpriteComponent.class);
         //System.out.println(spriteComponent);
 
-        // ColliderComponent cc = new ColliderComponent();
-        // cc.isTrigger = true;
+        ColliderComponent cc = new ColliderComponent();
+        cc.isTrigger = true;
+        gameObject.addComponent(cc);
 
-        // gameObject.addComponent(cc);
-
+        // animation makes it lag alot
+        
         // List<Keyframe<Float>> keyframes = new ArrayList<>();
         // keyframes.add(new Keyframe<>(0, 0.0f));
         // keyframes.add(new Keyframe<>(1, 1.0f));
@@ -55,14 +56,13 @@ public class ItemScript extends Script {
         // gameObject.addComponent(component);
     }
 
-    // @Override
-    // public void onTrigger(CollisionEvent event) {
-    //     super.onTrigger(event);
-    //     if(event.transformB.tag == "player") {
-    //         transform.position = new Vector2(1000,100);
-    //         System.out.println("picked up");
-    //     }
-
-    // }
+    @Override
+    public void onTrigger(CollisionEvent event) {
+        super.onTrigger(event);
+        if(event.transformB.tag == "player") {
+            transform.position = new Vector2(1000,100);
+            System.out.println("picked up");
+        }
+    }
 
 }

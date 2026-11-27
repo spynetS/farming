@@ -6,18 +6,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.github.spynets.speler.ecs.CollisionEvent;
 import com.github.spynets.speler.Vector2;
 import com.github.spynets.speler.animations.Animatable;
 import com.github.spynets.speler.animations.AnimationTrack;
 import com.github.spynets.speler.animations.TimeTrackedAnimation;
 import com.github.spynets.speler.animations.AnimationTrack.Keyframe;
 import com.github.spynets.speler.ecs.Camera;
-import com.github.spynets.speler.ecs.components.AnimationComponent;
-import com.github.spynets.speler.ecs.components.ColliderComponent;
-import com.github.spynets.speler.ecs.components.Renderable;
-import com.github.spynets.speler.ecs.components.Rigidbody;
-import com.github.spynets.speler.ecs.components.ScriptComponent;
-import com.github.spynets.speler.ecs.components.SpriteComponent;
+import com.github.spynets.speler.ecs.components.*;
 import com.github.spynets.speler.input.Input;
 import com.github.spynets.speler.input.Keys;
 import com.github.spynets.speler.resources.ResourceManager;
@@ -26,16 +22,21 @@ import com.github.spynets.speler.resources.ResourceManager.Sprite;
 import com.github.spynets.speler.scripting.GameObject;
 import com.github.spynets.speler.scripting.Script;
 
+import com.example.testgame.inventory.Inventory;
+import com.example.testgame.items.*;
+
 public class Player extends Script {
 
     SpriteComponent comp = new SpriteComponent();
     AnimationComponent animationComponent = new AnimationComponent();
     BufferedImage image = ResourceManager.loadImage("./farm/characters/main character/walk and idle.png");
     SpriteSheet playerSheet = new SpriteSheet(image, 197/8, 72/3);
-
     Rigidbody rb = new Rigidbody(false);
-
     float speed = 20;
+
+    Inventory inventory = new Inventory(3);
+    
+
     private void createWalkAnimation() throws Exception {
         Animatable<String> spriteAnimateable = new Animatable<String>() {
                 @Override
@@ -128,7 +129,24 @@ public class Player extends Script {
         if (!walking){
             animationComponent.currentTrack = 1;
         }
-
     }
+
+    @Override
+    public void onTrigger(CollisionEvent event) {
+        super.onTrigger(event);
+        if(event.transformB.tag.equals("item")) {
+
+            
+            ScriptComponent sc = gameObject.getEcs().getComponent(event.b, ScriptComponent.class);
+            if(sc == null) return;
+            Item item = sc.getScript(ItemScript.class).item;
+
+
+            System.out.println("Picked up a item: "+item);
+            inventory.addItems(item,1);
+        }
+    }
+
+    
 
 }

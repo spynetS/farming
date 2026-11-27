@@ -20,6 +20,7 @@ import com.github.spynets.speler.resources.SpriteSheet;
 import com.github.spynets.speler.resources.ResourceManager.Sprite;
 import com.github.spynets.speler.scripting.*;
 
+import com.example.testgame.inventory.ItemStack;
 import java.util.Set;
 import java.util.List;
 

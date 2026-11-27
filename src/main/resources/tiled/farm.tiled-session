@@ -25,11 +25,11 @@
             }
         },
         "map.tmx": {
-            "scale": 0.75,
-            "selectedLayer": 2,
+            "scale": 2.6055,
+            "selectedLayer": 0,
             "viewCenter": {
-                "x": 304,
-                "y": 200
+                "x": 519.478027250048,
+                "y": 290.92304739973133
             }
         },
         "plants free.tsj": {
@@ -61,15 +61,14 @@
     "map.tileWidth": 16,
     "map.width": 100,
     "openFiles": [
-        "map.tmx",
-        "spring farm tilemap.tsx"
+        "map.tmx"
     ],
     "project": "farm.tiled-project",
     "property.type": "string",
     "recentFiles": [
+        "map.tmx",
         "/home/spy/dev/farmer/assets/spring farm tilemap.tsj",
         "/home/spy/dev/farmer/assets/spring farm tilemap.tsx",
-        "map.tmx",
         "spring-farm-tilemap.tsx",
         "spring farm tilemap.tsx",
         "map.tmj"

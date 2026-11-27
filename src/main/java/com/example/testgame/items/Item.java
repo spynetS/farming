@@ -19,4 +19,20 @@ public class Item {
         this.maxStackSize = maxStackSize;
     }
 
+    public boolean equals(Item item){
+        // FIXME maybe more to check?
+        if(this.id == item.id && this.name == item.name) return true;
+        return false;
+    }
+
+    public int getMaxStackSize() {
+        return this.maxStackSize;
+    }
+
+    @Override
+    public String toString(){
+        return name;
+    }
+    
+
 }

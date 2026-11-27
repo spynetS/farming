@@ -2,6 +2,8 @@ package com.example.testgame.machines;
 
 import java.util.List;
 
+import com.example.testgame.inventory.ItemStack;
+
 /**
  * Recipe
  */
