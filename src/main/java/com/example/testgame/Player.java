@@ -14,6 +14,7 @@ import com.github.spynets.speler.animations.TimeTrackedAnimation;
 import com.github.spynets.speler.animations.AnimationTrack.Keyframe;
 import com.github.spynets.speler.ecs.Camera;
 import com.github.spynets.speler.ecs.components.*;
+import com.github.spynets.speler.ecs.components.ui.*;
 import com.github.spynets.speler.input.Input;
 import com.github.spynets.speler.input.Keys;
 import com.github.spynets.speler.resources.ResourceManager;
@@ -32,6 +33,8 @@ public class Player extends Script {
     BufferedImage image = ResourceManager.loadImage("./farm/characters/main character/walk and idle.png");
     SpriteSheet playerSheet = new SpriteSheet(image, 197/8, 72/3);
     Rigidbody rb = new Rigidbody(false);
+    TextElement invText = new TextElement("", 32);
+    
     float speed = 20;
 
     Inventory inventory = new Inventory(3);
@@ -74,6 +77,11 @@ public class Player extends Script {
         cameraObject.addComponent(new ScriptComponent(new SmoothCamera(transform, new Vector2(0, 50))));
 
 
+        GameObject textObject = new GameObject(gameObject.getEcs());
+        textObject.addComponent(invText);
+        textObject.transform.position = new Vector2(100,300);
+
+        
         ColliderComponent cc = new ColliderComponent();
         cc.width = -50;
         cc.height = -50;
@@ -99,6 +107,8 @@ public class Player extends Script {
         boolean walking = false;
         Vector2 walk = new Vector2(0,0);
         //Main.game.getSelectedScene().getCamera().setPosition(gameObject.transform.position.getX(),gameObject.transform.position.getY());
+
+        invText.text = inventory.getStacks().toString();
 
         if(Input.isKeyDown(Keys.D)) {
             comp.inverted = true;

@@ -34,5 +34,9 @@ public class Inventory {
         stacks.add(new ItemStack(item, amount));
         return true;
     }
-    
+
+    public List<ItemStack> getStacks(){
+        return stacks;
+    }
+
 }

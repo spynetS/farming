@@ -31,4 +31,9 @@ public class ItemStack {
         if (!this.item.equals(item)) return false;
         return true;
     }
+
+    @Override
+    public String toString(){
+        return String.format("%s<%d>", item.toString(), amount);
+    }
 }
