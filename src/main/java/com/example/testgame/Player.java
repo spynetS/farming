@@ -1,10 +1,10 @@
-
 package com.example.testgame;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import com.github.spynets.speler.ecs.CollisionEvent;
 import com.github.spynets.speler.Vector2;
@@ -21,9 +21,14 @@ import com.github.spynets.speler.resources.ResourceManager;
 import com.github.spynets.speler.resources.SpriteSheet;
 import com.github.spynets.speler.resources.ResourceManager.Sprite;
 import com.github.spynets.speler.scripting.GameObject;
+import com.github.spynets.speler.scripting.Raycast;
 import com.github.spynets.speler.scripting.Script;
-
+import com.github.spynets.speler.scripting.Raycast.Ray;
+import com.github.spynets.speler.scripting.Raycast.RaycastHit;
+import com.example.testgame.entities.EntityScript;
 import com.example.testgame.inventory.Inventory;
+import com.example.testgame.inventory.Inventory.InventoryFilter;
+import com.example.testgame.inventory.ItemStack;
 import com.example.testgame.items.*;
 
 public class Player extends Script {
@@ -34,11 +39,13 @@ public class Player extends Script {
     SpriteSheet playerSheet = new SpriteSheet(image, 197/8, 72/3);
     Rigidbody rb = new Rigidbody(false);
     TextElement invText = new TextElement("", 32);
-    
+
+    int selected_item = 0;
+
     float speed = 20;
 
-    Inventory inventory = new Inventory(3);
-    
+    public Inventory inventory = new Inventory(9);
+    InventoryPanel inventoryPanel = new InventoryPanel(inventory);
 
     private void createWalkAnimation() throws Exception {
         Animatable<String> spriteAnimateable = new Animatable<String>() {
@@ -69,18 +76,24 @@ public class Player extends Script {
     @Override
     public void start() {
 
+        GameObject test = new GameObject(gameObject.getEcs());
+        test.addComponent(new ScriptComponent(inventoryPanel));
 
+
+        // inventory.setFilter(new InventoryFilter(false, Set.of(ItemFactory.createItem("wood"))));
+        // Item a = ItemFactory.createItem("wood");
+        // Item b = ItemFactory.createItem("wood");
+
+        // System.out.println(a.equals(b)); // Possibly false!
         // init the camera object
         GameObject cameraObject = new GameObject(gameObject.getEcs());
-        Camera camera = new Camera(0,0,1);
+        Camera camera = new Camera(0,0,1.25f);
         cameraObject.addComponent(camera);
-        cameraObject.addComponent(new ScriptComponent(new SmoothCamera(transform, new Vector2(0, 50))));
-
+        cameraObject.addComponent(new ScriptComponent(new SmoothCamera(transform, new Vector2(0, -50))));
 
         GameObject textObject = new GameObject(gameObject.getEcs());
         textObject.addComponent(invText);
-        textObject.transform.position = new Vector2(100,300);
-
+        textObject.transform.position = new Vector2(1920/2,1080-200);
         
         ColliderComponent cc = new ColliderComponent();
         cc.width = -50;
@@ -102,13 +115,88 @@ public class Player extends Script {
         }
     }
 
+    public void inventory_keys() {
+
+        if(Input.isKeyDown(Keys.ONE)) {
+            selected_item = 0;
+        }
+        if(Input.isKeyDown(Keys.TWO)) {
+            selected_item = 1;
+        }
+        if(Input.isKeyDown(Keys.THREE)) {
+            selected_item = 2;
+        }
+        if(Input.isKeyDown(Keys.FOUR)) {
+            selected_item = 3;
+        }
+        if(Input.isKeyDown(Keys.FIVE)) {
+            selected_item = 4;
+        }
+        if(Input.isKeyDown(Keys.SIX)) {
+            selected_item = 5;
+        }
+        if(Input.isKeyDown(Keys.SEVEN)) {
+            selected_item = 6;
+        }
+        if(Input.isKeyDown(Keys.EIGHT)) {
+            selected_item = 7;
+        }
+        if(Input.isKeyDown(Keys.NINE)) {
+            selected_item = 8;
+        }
+
+    }
+
+    public void drop_item(int index){
+        Item item = inventory.withDrawItem(index);
+
+        Vector2 dir = transform.position.lookAt(Input.getMousePosition()).getNormalized();
+
+        if (item != null) {
+            GameObject obj = new GameObject(gameObject.getEcs());
+            obj.transform.position = transform.position.add(dir.multiply(100));
+            obj.addComponent(new ScriptComponent(new ItemScript(item)));
+        }
+    }
+
     @Override
     public void update(float deltatime) {
+
+        inventoryPanel.selected_index = selected_item;
+
         boolean walking = false;
         Vector2 walk = new Vector2(0,0);
         //Main.game.getSelectedScene().getCamera().setPosition(gameObject.transform.position.getX(),gameObject.transform.position.getY());
 
-        invText.text = inventory.getStacks().toString();
+        String str = "";
+        for(int i = 0; i < inventory.getStacks().size(); i ++) {
+            ItemStack stack = inventory.getStacks().get(i);
+            if (i == selected_item)
+                str = String.format("%s [%s]",str, stack.toString());
+            else
+                str = String.format("%s %s",str, stack.toString());
+        }
+        invText.text = str;
+
+        if(Input.isKeyPressed(Keys.E)) {
+            Vector2 origin = transform.position;
+            Vector2 direction = Input.getMousePosition().subtract(origin).getNormalized();
+
+            RaycastHit hit = Raycast.raycast(gameObject.getEcs(), new Ray(origin.add(direction), direction), 200, gameObject.id);
+            if(hit != null) {
+                ScriptComponent scriptComponent = gameObject.getEcs().getComponent(hit.entity, ScriptComponent.class);
+                EntityScript es = scriptComponent.getScript(EntityScript.class);
+                if (es != null) {
+                    System.out.println("HIT");
+                    es.getHit();
+                }
+            }
+        }
+
+        if(Input.isKeyPressed(Keys.Q)) {
+            System.out.println("pressed q");
+            drop_item(selected_item);
+        }
 
         if(Input.isKeyDown(Keys.D)) {
             comp.inverted = true;
@@ -134,6 +222,8 @@ public class Player extends Script {
             walking = true;
         }
 
+        inventory_keys();
+
         rb.acceleration = rb.acceleration.add(walk.getNormalized().multiply(speed));
 
         if (!walking){
@@ -144,16 +234,17 @@ public class Player extends Script {
     @Override
     public void onTrigger(CollisionEvent event) {
         super.onTrigger(event);
-        if(event.transformB.tag.equals("item")) {
-
-            
+        if(event.transformB != null && event.transformB.tag != null && event.transformB.tag.equals("item")) {
             ScriptComponent sc = gameObject.getEcs().getComponent(event.b, ScriptComponent.class);
             if(sc == null) return;
             Item item = sc.getScript(ItemScript.class).item;
 
 
             System.out.println("Picked up a item: "+item);
-            inventory.addItems(item,1);
+            if(inventory.addItems(item,1)){
+                event.transformB.position = new Vector2(1000,1000);
+                //gameObject.getEcs().removeEntity(event.b;)
+            }
         }
     }
 

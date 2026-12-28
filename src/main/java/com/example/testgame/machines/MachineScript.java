@@ -31,52 +31,50 @@ public class MachineScript extends Script implements AnimationListener, MachineL
 
     SpriteComponent spriteComponent = new SpriteComponent();
     AnimationComponent animationComponent = new AnimationComponent();
-    Machine m1 = new Machine();
+    public Machine machine = new Machine();
+
+    ColliderComponent colliderComponent = new ColliderComponent();
 
     @Override
     public void start() {
-
-        m1.addListener(this);
-
-        Item wood = new Item("wood", "wood", Set.of(ItemTag.FUEL), 64);
-        Item ore = new Item("iron ore", "iron ore", Set.of(ItemTag.ORE), 64);
-        Item metal = new Item("iron", "iron", Set.of(ItemTag.METAL), 64);
-
-
-        Recipe r1 = new Recipe(2,
-                               List.of(new Ingredient(wood, ItemTag.FUEL, 1), new Ingredient(ore, ItemTag.ORE, 1)),
-                               List.of(new ItemStack(metal, 1)));
-        m1.setLoadedRecipe(r1);
-
+        machine.addListener(this);
         transform.worldScale = new Vector2(50,50);
-
         createAnimation();
-
         gameObject.addComponent(animationComponent);
         gameObject.addComponent(spriteComponent);
+        colliderComponent.isTrigger = true;
+        gameObject.addComponent(colliderComponent);
     }
 
     @Override
-    public void animationEnded() {
-        
-    }
+    public void animationEnded() { }
 
     @Override
-    public void animationStarted() {
-        // TODO Auto-generated method stub
-        
+    public void animationStarted() { }
+
+    @Override
+    public void onTrigger(CollisionEvent event) {
+        super.onTrigger(event);
+        if(event.transformB.tag == "item") {
+
+            ScriptComponent sc = gameObject.getEcs().getComponent(event.b, ScriptComponent.class);
+
+            if(machine.input.addItems(sc.getScript(ItemScript.class).item, 1)) {
+                gameObject.getEcs().removeEntity(event.b);
+            }
+
+        }
     }
 
     @Override
     public void update(float deltatime) {
-        // TODO Auto-generated method stub
         super.update(deltatime);
 
-        if(Input.isKeyDown(Keys.SPACE)) {
+        if(machine.can_start()) {
             animationComponent.currentTrack = 1;
         }
         if(animationComponent.currentTrack == 1) {
-            m1.tick(deltatime);
+            machine.tick(deltatime);
         }
         
     }
@@ -90,8 +88,6 @@ public class MachineScript extends Script implements AnimationListener, MachineL
             try {
                 idle.add(new Keyframe<String>(i*0.2f, Sprite.getSprite(sheet, 0, i)));
                 working.add(new Keyframe<String>(i*0.2f, Sprite.getSprite(sheet, 1, i)));
-
-
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -121,20 +117,9 @@ public class MachineScript extends Script implements AnimationListener, MachineL
 
             GameObject ob = new GameObject();
             ob.instantiate(gameObject.getEcs());
-            try {
-                SpriteSheet itemsheet = new SpriteSheet(ResourceManager.loadImage("./farm/objects&items/items free.png"), 16,16);
-                ob.addComponent(new SpriteComponent(Sprite.getSprite(itemsheet, 2, 0)));
-            } catch (Exception e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-            }
             ob.addComponent(new ScriptComponent(new ItemScript(stack.getItem())));
             ob.transform.worldScale = new Vector2(30,30);
             ob.transform.position = transform.position.add(new Vector2(0, -100));
-
-
-
-
         }
     }
 }

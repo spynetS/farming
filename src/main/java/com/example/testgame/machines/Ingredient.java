@@ -13,4 +13,16 @@ public class Ingredient {
         this.tag = tag;
         this.amount = amount;
     }
+
+    public Item getItem() {
+        return item;
+    }
+
+    public ItemTag getTag() {
+        return tag;
+    }
+
+    public int getAmount() {
+        return amount;
+    }
 }

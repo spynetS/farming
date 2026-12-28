@@ -32,32 +32,30 @@ public class Main {
 
 				game = new Game(new JGameWindow(), new MyScene());
     
-        LevelLoader loader = new LevelLoader(game);
+        // LevelLoader loader = new LevelLoader(game);
 
-        loader.setObjectHandler(new ObjectHandler() {
-                @Override
-                public void instaniateObject(LevelObject obj) {
+        // loader.setObjectHandler(new ObjectHandler() {
+        //         @Override
+        //         public void instaniateObject(LevelObject obj) {
 
-                    GameObject player = new GameObject(game.getEcs());
-                    player.transform.position = obj.transform.position;
+        //             GameObject player = new GameObject(game.getEcs());
+        //             player.transform.position = obj.transform.position;
                     
 
-                    if (obj.getOriginal().getName().equals("player")) {
-                        player.transform.worldScale = new Vector2(100,100);
-                        player.addComponent(new ScriptComponent(new Player()));
-                    }
-                    else if(obj.getOriginal().getName().equals("collider"))  {
-                        player.transform.worldScale = obj.transform.worldScale;
-                        //player.addComponent(new ColliderComponent());
-                        player.addComponent(new Renderable());
-                    }
+        //             if (obj.getOriginal().getName().equals("player")) {
+        //                 player.transform.worldScale = new Vector2(100,100);
+        //                 player.addComponent(new ScriptComponent(new Player()));
+        //             }
+        //             else if(obj.getOriginal().getName().equals("collider"))  {
+        //                 player.transform.worldScale = obj.transform.worldScale;
+        //                 player.addComponent(new ColliderComponent());
+        //             }
 
-                }
-            });
-        //game.getSelectedScene().getCamera().zoom = 1.5f;
-        try{
-            loader.load("/home/spy/dev/farming/src/main/resources/tiled/map.tmx");
-        } catch(Exception e) {e.printStackTrace();}
+        //         }
+        //     });
+        // try{
+        //     loader.load("/home/spy/dev/farming/src/main/resources/tiled/map.tmx");
+        // } catch(Exception e) {e.printStackTrace();}
 
 
         

@@ -1,3 +1,4 @@
+/home/spy/dev/farming/src/main/java/com/example/testgame/InventoryPanel.java
 /home/spy/dev/farming/src/main/java/com/example/testgame/Main.java
 /home/spy/dev/farming/src/main/java/com/example/testgame/Mouse.java
 /home/spy/dev/farming/src/main/java/com/example/testgame/MyScene.java
@@ -6,6 +7,7 @@
 /home/spy/dev/farming/src/main/java/com/example/testgame/inventory/Inventory.java
 /home/spy/dev/farming/src/main/java/com/example/testgame/inventory/ItemStack.java
 /home/spy/dev/farming/src/main/java/com/example/testgame/items/Item.java
+/home/spy/dev/farming/src/main/java/com/example/testgame/items/ItemFactory.java
 /home/spy/dev/farming/src/main/java/com/example/testgame/items/ItemScript.java
 /home/spy/dev/farming/src/main/java/com/example/testgame/items/ItemTag.java
 /home/spy/dev/farming/src/main/java/com/example/testgame/machines/Ingredient.java

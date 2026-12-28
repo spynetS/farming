@@ -25,11 +25,11 @@
             }
         },
         "map.tmx": {
-            "scale": 2.6055,
-            "selectedLayer": 0,
+            "scale": 1.9357,
+            "selectedLayer": 2,
             "viewCenter": {
-                "x": 519.478027250048,
-                "y": 290.92304739973133
+                "x": 553.0299116598646,
+                "y": 333.72940021697576
             }
         },
         "plants free.tsj": {

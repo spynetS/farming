@@ -1,6 +1,10 @@
 package com.example.testgame.machines;
 
 import java.util.ArrayList;
+import java.util.Set;
+
+import com.example.testgame.inventory.Inventory;
+import com.example.testgame.inventory.Inventory.InventoryFilter;
 
 /**
    A machine is a object that takes in items and after working on them,
@@ -14,19 +18,42 @@ public class Machine {
     Recipe loadedRecipe;
     float elapsedTime = 0;
 
+    Inventory input = new Inventory(3);
+
     private ArrayList<MachineListener> listeners = new ArrayList<>();
     
     
+    public boolean can_start() {
+        for (Ingredient ingredient : loadedRecipe.getInput()) {
+            if (!input.hasItem(ingredient.getItem(), ingredient.getAmount())){
+                return false;
+            }
+        }
+        return true;
+    }
 
     public void tick(float dt) {
         if(this.loadedRecipe == null) return;
-        
+        if (!can_start()) return;
+
+    
         this.elapsedTime += dt;
         if(this.elapsedTime > loadedRecipe.time) {
 
             this.elapsedTime = 0;
-            for(MachineListener l : listeners) l.onRecipeCompleted(loadedRecipe);
+            recipeCompleted();
         }
+    }
+
+
+    private void recipeCompleted() {
+        for (Ingredient ingredient : loadedRecipe.getInput()) {
+            if (input.hasItem(ingredient.getItem(), ingredient.getAmount())){
+                input.removeItem(ingredient.getItem(), ingredient.getAmount());
+            }
+        }
+
+        for(MachineListener l : listeners) l.onRecipeCompleted(loadedRecipe);
     }
 
 
@@ -39,6 +66,8 @@ public class Machine {
     }
 
     public void setLoadedRecipe(Recipe loadedRecipe) {
+        input.setFilter(new InventoryFilter(false, loadedRecipe.getItemSet()));
+
         this.loadedRecipe = loadedRecipe;
     }
     

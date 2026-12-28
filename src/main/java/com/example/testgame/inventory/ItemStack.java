@@ -16,6 +16,16 @@ public class ItemStack {
         return item;
     }
 
+    public Item withDrawItem() {
+        return this.withDrawItems(1);
+    }
+
+    public Item withDrawItems(int amount) {
+        if ((this.amount-amount) < 0) return null;
+        this.amount -= amount;
+        return item;
+    }
+
     public boolean addItems(Item item, int amount){
         if(!canAdd(item)) return false;
         this.amount += amount;

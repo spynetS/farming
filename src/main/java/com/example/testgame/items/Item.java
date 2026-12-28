@@ -1,5 +1,6 @@
 package com.example.testgame.items;
 
+import java.util.Objects;
 import java.util.Set;
 
 
@@ -11,18 +12,31 @@ public class Item {
     private final String name;
     private final Set<ItemTag> tags;
     private final int maxStackSize;
+    private final String sprite;
 
-    public Item(String id, String name, Set<ItemTag> tags, int maxStackSize) {
+    public Item(String id, String name, Set<ItemTag> tags, int maxStackSize, String sprite) {
         this.id = id;
         this.name = name;
         this.tags = tags;
         this.maxStackSize = maxStackSize;
+        this.sprite = sprite;
     }
 
-    public boolean equals(Item item){
-        // FIXME maybe more to check?
-        if(this.id == item.id && this.name == item.name) return true;
-        return false;
+    public String getSprite() {
+        return this.sprite;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Item other)) return false;
+
+        return id == other.id && Objects.equals(name, other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name);
     }
 
     public int getMaxStackSize() {

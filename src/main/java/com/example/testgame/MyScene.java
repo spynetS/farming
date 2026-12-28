@@ -2,6 +2,10 @@ package com.example.testgame;
 
 
 import com.github.spynets.speler.swing.SwingRenderer;
+import com.example.testgame.entities.EntityScript;
+import com.example.testgame.inventory.Inventory;
+import com.example.testgame.items.ItemFactory;
+import com.example.testgame.items.ItemScript;
 import com.example.testgame.machines.MachineScript;
 import com.github.spynets.speler.Game;
 import com.github.spynets.speler.Scene;
@@ -12,7 +16,7 @@ import com.github.spynets.speler.ecs.components.Rigidbody;
 import com.github.spynets.speler.ecs.components.ScriptComponent;
 import com.github.spynets.speler.ecs.components.SpriteComponent;
 import com.github.spynets.speler.ecs.components.ui.TextElement;
-import com.github.spynets.speler.ecs.components.ui.UiElement;
+import com.github.spynets.speler.resources.ResourceManager;
 import com.github.spynets.speler.resources.SpriteSheet;
 import com.github.spynets.speler.resources.ResourceManager.Sprite;
 import com.github.spynets.speler.scripting.GameObject;
@@ -27,21 +31,37 @@ public class MyScene extends Scene {
 
         GameObject player = new GameObject(game.getEcs());
         player.transform.position = new Vector2(120,0);
-        player.addComponent(new ScriptComponent(new Player()));
+        Player playerScript = new Player();
+        player.addComponent(new ScriptComponent(playerScript));
 
-
-        // GameObject machine = new GameObject(game.getEcs());
-        // machine.addComponent(new ScriptComponent(new Machine()));
 
         GameObject mouse = new GameObject(game.getEcs());
         mouse.addComponent(new ScriptComponent(new Mouse()));
 
-        // GameObject text = new GameObject(game.getEcs());
-        // text.transform.position = new Vector2(500,500);
-        // text.addComponent(new TextElement("Hej", 32));
         
-        // GameObject test = new GameObject(game.getEcs());
-        // test.addComponent(new Renderable());
+        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("wood"))));
+        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("iron"))));
+        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("iron ore"))));
+        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("wood"))));
+
+
+        SpriteSheet itemsheet = new SpriteSheet(ResourceManager.loadImage("./farm/objects&items/tree.png"), 40,60);
+        GameObject tree = new GameObject(game.getEcs());
+        var entityScript = new EntityScript(Sprite.getSprite(itemsheet, 0, 1));
+        entityScript.inventory.addItems(ItemFactory.createItem("wood"), 10);
+        tree.addComponent(new ScriptComponent(entityScript));
+        tree.transform.worldScale = new Vector2(40*4,60*4);
+        tree.transform.position = new Vector2(-120, 0);
+
+        // SpriteSheet itemsheet = new SpriteSheet(ResourceManager.loadImage("./farm/objects&items/tree.png"), 40,60);
+        // GameObject tree = new GameObject(game.getEcs());
+        // var entityScript = new EntityScript(Sprite.getSprite(itemsheet, 0, 1));
+        // entityScript.inventory.addItems(ItemFactory.createItem("wood"), 10);
+        // tree.addComponent(new ScriptComponent(entityScript));
+        // tree.transform.worldScale = new Vector2(40*4,60*4);
+        // tree.transform.position = new Vector222(-120, -290);
+
+
         // test.addComponent(new ColliderComponent());
         // test.addComponent(new Rigidbody(false));
         
