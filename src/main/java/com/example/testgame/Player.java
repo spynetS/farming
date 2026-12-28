@@ -38,7 +38,6 @@ public class Player extends Script {
     BufferedImage image = ResourceManager.loadImage("./farm/characters/main character/walk and idle.png");
     SpriteSheet playerSheet = new SpriteSheet(image, 197/8, 72/3);
     Rigidbody rb = new Rigidbody(false);
-    TextElement invText = new TextElement("", 32);
 
     int selected_item = 0;
 
@@ -87,13 +86,9 @@ public class Player extends Script {
         // System.out.println(a.equals(b)); // Possibly false!
         // init the camera object
         GameObject cameraObject = new GameObject(gameObject.getEcs());
-        Camera camera = new Camera(0,0,1.25f);
+        Camera camera = new Camera(0,0,1.45f);
         cameraObject.addComponent(camera);
         cameraObject.addComponent(new ScriptComponent(new SmoothCamera(transform, new Vector2(0, -50))));
-
-        GameObject textObject = new GameObject(gameObject.getEcs());
-        textObject.addComponent(invText);
-        textObject.transform.position = new Vector2(1920/2,1080-200);
         
         ColliderComponent cc = new ColliderComponent();
         cc.width = -50;
@@ -168,17 +163,11 @@ public class Player extends Script {
         Vector2 walk = new Vector2(0,0);
         //Main.game.getSelectedScene().getCamera().setPosition(gameObject.transform.position.getX(),gameObject.transform.position.getY());
 
-        String str = "";
-        for(int i = 0; i < inventory.getStacks().size(); i ++) {
-            ItemStack stack = inventory.getStacks().get(i);
-            if (i == selected_item)
-                str = String.format("%s [%s]",str, stack.toString());
-            else
-                str = String.format("%s %s",str, stack.toString());
+        if(Input.isMouseButtonPressed(Keys.RIGHTCLICK) && inventory.getStacks().get(selected_item).getAmount() > 0) {
+            inventory.getStacks().get(selected_item).getItem().useSecondary(gameObject);
+            inventory.withDrawItem(selected_item);
         }
-        invText.text = str;
-
-        if(Input.isKeyPressed(Keys.E)) {
+        if(Input.isMouseButtonPressed(Keys.LEFTCLICK)) {
             Vector2 origin = transform.position;
             Vector2 direction = Input.getMousePosition().subtract(origin).getNormalized();
 
@@ -242,12 +231,8 @@ public class Player extends Script {
 
             System.out.println("Picked up a item: "+item);
             if(inventory.addItems(item,1)){
-                event.transformB.position = new Vector2(1000,1000);
-                //gameObject.getEcs().removeEntity(event.b;)
+                gameObject.getEcs().removeEntity(event.b);
             }
         }
     }
-
-    
-
 }

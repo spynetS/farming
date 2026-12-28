@@ -36,37 +36,5 @@ public class Mouse extends Script {
         transform.position = new Vector2(Math.round(mouse.getX() / 50f) * 50f,
                                          Math.round(mouse.getY() / 50f) * 50f);
 
-        if(Input.isMouseButtonDown(Keys.RIGHTCLICK)) {
-            System.out.println("clicked");
-
-            // check if its occupied
-            for(UUID i : gameObject.getEcs().getEntities()){
-                Transform t = gameObject.getEcs().getComponent(i, Transform.class);
-                if(t == null) continue;
-                if (!transform.position.equals(t.position)) continue;
-                
-                ScriptComponent sc = gameObject.getEcs().getComponent(i, ScriptComponent.class);
-                if(sc == null) continue;
-
-
-                if (sc.getScript(MachineScript.class) != null)
-                    return;
-            }
-
-
-            GameObject machine = new GameObject();
-            machine.instantiate(gameObject.getEcs());
-            MachineScript machineScript = new MachineScript();
-            machine.addComponent(new ScriptComponent(machineScript));
-
-            
-            Recipe r1 = new Recipe(2,
-                                   List.of(new Ingredient(ItemFactory.createItem("wood"), ItemTag.FUEL, 1)),
-                                   List.of(new ItemStack(ItemFactory.createItem("planks"), 32)));
-            machineScript.machine.setLoadedRecipe(r1);
-
-
-            machine.transform.position = transform.position;
-        }
     }
 }

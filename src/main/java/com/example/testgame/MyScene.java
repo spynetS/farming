@@ -2,11 +2,19 @@ package com.example.testgame;
 
 
 import com.github.spynets.speler.swing.SwingRenderer;
+
+import java.util.List;
+
 import com.example.testgame.entities.EntityScript;
 import com.example.testgame.inventory.Inventory;
+import com.example.testgame.inventory.ItemStack;
 import com.example.testgame.items.ItemFactory;
+
 import com.example.testgame.items.ItemScript;
+import com.example.testgame.items.ItemTag;
+import com.example.testgame.machines.Ingredient;
 import com.example.testgame.machines.MachineScript;
+import com.example.testgame.machines.Recipe;
 import com.github.spynets.speler.Game;
 import com.github.spynets.speler.Scene;
 import com.github.spynets.speler.Vector2;
@@ -62,9 +70,13 @@ public class MyScene extends Scene {
         // tree.transform.position = new Vector222(-120, -290);
 
 
-        // test.addComponent(new ColliderComponent());
-        // test.addComponent(new Rigidbody(false));
-        
+        GameObject machineItem = new GameObject(game.getEcs());
+        ItemScript machineScript = new ItemScript(ItemFactory.createItem("plank machine"));
+
+        ResourceManager.loadImage("./farm/tileselector.png");
+
+        machineItem.addComponent(new ScriptComponent(machineScript));
+       
 
 
 		}

@@ -3,6 +3,9 @@ package com.example.testgame.items;
 import java.util.Objects;
 import java.util.Set;
 
+import com.example.testgame.inventory.ItemStack;
+import com.github.spynets.speler.scripting.GameObject;
+
 
 /**
  * Item
@@ -13,6 +16,7 @@ public class Item {
     private final Set<ItemTag> tags;
     private final int maxStackSize;
     private final String sprite;
+    private ItemStack myStack;
 
     public Item(String id, String name, Set<ItemTag> tags, int maxStackSize, String sprite) {
         this.id = id;
@@ -20,6 +24,7 @@ public class Item {
         this.tags = tags;
         this.maxStackSize = maxStackSize;
         this.sprite = sprite;
+        
     }
 
     public String getSprite() {
@@ -47,6 +52,16 @@ public class Item {
     public String toString(){
         return name;
     }
+
+    public ItemStack getItemStack() {
+        return this.myStack;
+    }
     
+    public void setItemStack(ItemStack stack) {
+        this.myStack = stack;
+    }
+
+    public void usePrimary(GameObject gameObject) { }
+    public void useSecondary(GameObject gameObject) { }
 
 }
