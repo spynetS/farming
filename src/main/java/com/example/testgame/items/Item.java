@@ -16,15 +16,15 @@ public class Item {
     private final Set<ItemTag> tags;
     private final int maxStackSize;
     private final String sprite;
-    private ItemStack myStack;
+    private final boolean consumeable; // If used as secondary its consumed
 
-    public Item(String id, String name, Set<ItemTag> tags, int maxStackSize, String sprite) {
+    public Item(String id, String name, Set<ItemTag> tags, int maxStackSize, String sprite, boolean consumeable) {
         this.id = id;
         this.name = name;
         this.tags = tags;
         this.maxStackSize = maxStackSize;
         this.sprite = sprite;
-        
+        this.consumeable = consumeable;
     }
 
     public String getSprite() {
@@ -53,15 +53,9 @@ public class Item {
         return name;
     }
 
-    public ItemStack getItemStack() {
-        return this.myStack;
-    }
-    
-    public void setItemStack(ItemStack stack) {
-        this.myStack = stack;
-    }
+    public boolean isConsumeable() { return this.consumeable; }
 
-    public void usePrimary(GameObject gameObject) { }
-    public void useSecondary(GameObject gameObject) { }
+    public boolean usePrimary(GameObject gameObject) { return false; }
+    public boolean useSecondary(GameObject gameObject) { return false; }
 
 }

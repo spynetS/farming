@@ -117,12 +117,6 @@ public class Inventory {
         public boolean reject(Item item) {
 
             boolean contains = items.contains(item);
-
-            System.out.println("Item: " + item);
-            System.out.println("Filter: " + items);
-            System.out.println("Contains: " + contains);
-            System.out.println("Exclude: " + exclude);
-
             return exclude == contains;
         }
     }

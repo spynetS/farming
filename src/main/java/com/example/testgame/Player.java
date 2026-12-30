@@ -45,6 +45,8 @@ public class Player extends Script {
 
     public Inventory inventory = new Inventory(9);
     InventoryPanel inventoryPanel = new InventoryPanel(inventory);
+    RecipePanel recipePanel = new RecipePanel();
+    
 
     private void createWalkAnimation() throws Exception {
         Animatable<String> spriteAnimateable = new Animatable<String>() {
@@ -77,6 +79,9 @@ public class Player extends Script {
 
         GameObject test = new GameObject(gameObject.getEcs());
         test.addComponent(new ScriptComponent(inventoryPanel));
+
+        recipePanel.setInventory(inventory);
+        new GameObject(gameObject.getEcs()).addComponent(new ScriptComponent(this.recipePanel));
 
 
         // inventory.setFilter(new InventoryFilter(false, Set.of(ItemFactory.createItem("wood"))));
@@ -143,6 +148,7 @@ public class Player extends Script {
     }
 
     public void drop_item(int index){
+        if (index < 0 || index >= inventory.getStacks().size()) return;
         Item item = inventory.withDrawItem(index);
 
         Vector2 dir = transform.position.lookAt(Input.getMousePosition()).getNormalized();
@@ -158,14 +164,25 @@ public class Player extends Script {
     public void update(float deltatime) {
 
         inventoryPanel.selected_index = selected_item;
+        recipePanel.recipe = null;
+        if (inventory.getStacks().size() > selected_item) {
+            Item item = inventory.getStacks().get(selected_item).getItem();
+            if (item instanceof RecipeItem) {
+                recipePanel.recipe = ((RecipeItem) item).recipe;
+            }
+        }
 
         boolean walking = false;
         Vector2 walk = new Vector2(0,0);
         //Main.game.getSelectedScene().getCamera().setPosition(gameObject.transform.position.getX(),gameObject.transform.position.getY());
 
-        if(Input.isMouseButtonPressed(Keys.RIGHTCLICK) && inventory.getStacks().get(selected_item).getAmount() > 0) {
-            inventory.getStacks().get(selected_item).getItem().useSecondary(gameObject);
-            inventory.withDrawItem(selected_item);
+        boolean hasSelectedStack = selected_item < inventory.getStacks().size();
+        if(Input.isMouseButtonPressed(Keys.RIGHTCLICK) && hasSelectedStack && inventory.getStacks().get(selected_item).getAmount() > 0) {
+            Item selectedStackItem = inventory.getStacks().get(selected_item).getItem();
+            if (selectedStackItem.useSecondary(gameObject)) {
+                if (selectedStackItem.isConsumeable())
+                    inventory.withDrawItem(selected_item);
+            }
         }
         if(Input.isMouseButtonPressed(Keys.LEFTCLICK)) {
             Vector2 origin = transform.position;

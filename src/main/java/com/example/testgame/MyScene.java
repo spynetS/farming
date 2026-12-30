@@ -47,10 +47,10 @@ public class MyScene extends Scene {
         mouse.addComponent(new ScriptComponent(new Mouse()));
 
         
-        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("wood"))));
-        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("iron"))));
-        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("iron ore"))));
-        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("wood"))));
+        // new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("wood"))));
+        // new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("iron"))));
+        // new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("iron ore"))));
+        // new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("wood"))));
 
 
         SpriteSheet itemsheet = new SpriteSheet(ResourceManager.loadImage("./farm/objects&items/tree.png"), 40,60);
@@ -61,23 +61,21 @@ public class MyScene extends Scene {
         tree.transform.worldScale = new Vector2(40*4,60*4);
         tree.transform.position = new Vector2(-120, 0);
 
-        // SpriteSheet itemsheet = new SpriteSheet(ResourceManager.loadImage("./farm/objects&items/tree.png"), 40,60);
-        // GameObject tree = new GameObject(game.getEcs());
-        // var entityScript = new EntityScript(Sprite.getSprite(itemsheet, 0, 1));
-        // entityScript.inventory.addItems(ItemFactory.createItem("wood"), 10);
-        // tree.addComponent(new ScriptComponent(entityScript));
-        // tree.transform.worldScale = new Vector2(40*4,60*4);
-        // tree.transform.position = new Vector222(-120, -290);
+        SpriteSheet objectsSheet = new SpriteSheet(ResourceManager.loadImage("./farm/objects&items/farm objects free.png"), 16,16);
+        GameObject stone = new GameObject(game.getEcs());
+        var entityScript1 = new EntityScript(Sprite.getSprite(objectsSheet, 5, 2));
+        entityScript1.inventory.addItems(ItemFactory.createItem("iron ore"), 10);
+        stone.addComponent(new ScriptComponent(entityScript1));
+        stone.transform.worldScale = new Vector2(40*4,40*4);
+        stone.transform.position = new Vector2(-120, -290);
 
+        
 
-        GameObject machineItem = new GameObject(game.getEcs());
-        ItemScript machineScript = new ItemScript(ItemFactory.createItem("plank machine"));
+        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("machine"))));
 
-        ResourceManager.loadImage("./farm/tileselector.png");
-
-        machineItem.addComponent(new ScriptComponent(machineScript));
+        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("plank recipe"))));
+        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("machine recipe"))));
+        new GameObject(game.getEcs()).addComponent(new ScriptComponent(new ItemScript(ItemFactory.createItem("iron recipe"))));
        
-
-
 		}
 }

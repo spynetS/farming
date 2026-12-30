@@ -58,8 +58,6 @@ public class Main {
         // } catch(Exception e) {e.printStackTrace();}
 
 
-        
-
 				//game.getWindow().setBlankCursor();
 				game.run();
     }

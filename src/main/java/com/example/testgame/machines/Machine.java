@@ -18,12 +18,16 @@ public class Machine {
     Recipe loadedRecipe;
     float elapsedTime = 0;
 
-    Inventory input = new Inventory(3);
+    Inventory input = new Inventory(3000);
 
     private ArrayList<MachineListener> listeners = new ArrayList<>();
     
-    
+    public Machine() {
+        input.setFilter(new InventoryFilter(false, Set.of()));
+    }
+
     public boolean can_start() {
+        if (loadedRecipe == null) return false;
         for (Ingredient ingredient : loadedRecipe.getInput()) {
             if (!input.hasItem(ingredient.getItem(), ingredient.getAmount())){
                 return false;
@@ -36,7 +40,8 @@ public class Machine {
         if(this.loadedRecipe == null) return;
         if (!can_start()) return;
 
-    
+        System.out.println("tick");
+
         this.elapsedTime += dt;
         if(this.elapsedTime > loadedRecipe.time) {
 

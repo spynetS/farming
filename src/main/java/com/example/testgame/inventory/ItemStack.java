@@ -10,7 +10,6 @@ public class ItemStack {
     public ItemStack(Item item, int amount) {
         this.item = item;
         this.amount = amount;
-        item.setItemStack(this);
     }
 
     public Item getItem() {
@@ -24,13 +23,11 @@ public class ItemStack {
     public Item withDrawItems(int amount) {
         if ((this.amount-amount) < 0) return null;
         this.amount -= amount;
-        if ((this.amount-amount) < 0) item.setItemStack(null);
         return item;
     }
 
     public boolean addItems(Item item, int amount){
         if(!canAdd(item)) return false;
-        item.setItemStack(this);
         this.amount += amount;
         return true;
     }

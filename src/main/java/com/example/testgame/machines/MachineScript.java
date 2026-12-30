@@ -72,6 +72,8 @@ public class MachineScript extends Script implements AnimationListener, MachineL
 
         if(machine.can_start()) {
             animationComponent.currentTrack = 1;
+        } else {
+            animationComponent.currentTrack = 0;
         }
         if(animationComponent.currentTrack == 1) {
             machine.tick(deltatime);
